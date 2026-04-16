@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cássia ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+background:linear-gradient(180deg,#0f0c29,#302b63,#24243e);
+color:white;
+overflow:hidden;
+}
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url('https://www.transparenttextures.com/patterns/stardust.png');
+animation:moveStars 60s linear infinite;
+pointer-events:none;
+z-index:-1;
+}
+
+@keyframes moveStars{
+from{background-position:0 0}
+to{background-position:10000px 5000px}
+}
+
+section{
+position:relative;
+z-index:2;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+}
+
+h1{
+font-family:'Great Vibes', cursive;
+font-size:4rem;
+animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #ff4d6d}
+to{text-shadow:0 0 30px #ff99c8}
+}
+
+p{
+max-width:700px;
+font-size:1.2rem;
+line-height:1.6;
+margin:20px 0;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:40px;
+background:#ff4d6d;
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.hidden{display:none}
+
+.envelope{
+width:300px;
+height:200px;
+background:#ff4d6d;
+position:relative;
+cursor:pointer;
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff758c;
+clip-path:polygon(0 0,100% 0,50% 50%);
+transition:0.5s;
+}
+
+.open:before{
+transform:rotateX(180deg);
+}
+
+.counter{
+font-size:2rem;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<section id="t1">
+<h1>Cássia ✨</h1>
+<p>Existe algo que eu preciso te mostrar...</p>
+<button onclick="next(2)">Começar ❤️</button>
+</section>
+
+<section id="t2" class="hidden">
+<h1>Desde 10/11/2025</h1>
+<p>
+Foi nesse dia que minha vida mudou...
+Foi nesse dia que eu encontrei você...
+E desde então... tudo ficou mais bonito...
+</p>
+<button onclick="next(3)">Continuar</button>
+</section>
+
+<section id="t3" class="hidden">
+<h1>Abra a carta</h1>
+<div class="envelope" onclick="openLetter()"></div>
+<p id="letterText" class="hidden">
+Cássia...
+Você é o meu sorriso diário...
+Minha paz...
+Meu amor...
+E eu nunca imaginei sentir algo tão forte assim...
+</p>
+<button onclick="next(4)">Continuar</button>
+</section>
+
+<section id="t4" class="hidden">
+<h1>Eu Te Amo</h1>
+<p>
+I Love You ❤️<br>
+Eu Te Amo ❤️<br>
+Je T'aime ❤️<br>
+Ti Amo ❤️<br>
+Ich Liebe Dich ❤️<br>
+Aishiteru ❤️<br>
+Saranghae ❤️<br>
+Wo Ai Ni ❤️
+</p>
+<button onclick="next(5)">Continuar</button>
+</section>
+
+<section id="t5" class="hidden">
+<h1>Tempo com você</h1>
+<div id="contador" class="counter"></div>
+<button onclick="next(6)">Surpresa Final</button>
+</section>
+
+<section id="t6" class="hidden">
+<h1>Cássia ❤️</h1>
+<p>
+Quer continuar essa história comigo?
+Para sempre?
+</p>
+
+<div class="counter" id="countdown"></div>
+
+</section>
+
+<script>
+
+function next(n){
+document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+document.getElementById('t'+n).classList.remove('hidden');
+
+if(n===6){startCountdown();}
+}
+
+function openLetter(){
+document.querySelector('.envelope').classList.add('open');
+document.getElementById('letterText').classList.remove('hidden');
+}
+
+var start=new Date("Nov 10 2025 00:00:00").getTime();
+
+setInterval(function(){
+var now=new Date().getTime();
+var distance=now-start;
+
+var days=Math.floor(distance/(1000*60*60*24));
+var hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+var seconds=Math.floor((distance%(1000*60))/1000);
+
+var el=document.getElementById("contador");
+if(el){
+el.innerHTML=days+" dias "+hours+" horas "+minutes+" minutos "+seconds+" segundos";
+}
+},1000);
+
+function startCountdown(){
+let time=10;
+let el=document.getElementById("countdown");
+
+let timer=setInterval(()=>{
+el.innerHTML="Abrindo surpresa em " + time + "...";
+time--;
+
+if(time<0){
+clearInterval(timer);
+window.location.href="https://www.youtube.com/watch?v=lV2plyhSRBU&list=RDlV2plyhSRBU&start_radio=1";
+}
+
+},1000);
+}
+
+</script>
+
+</body>
+</html>
